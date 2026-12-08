@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import SiteFooter from "./components/SiteFooter";
 import "./globals.css";
 import "./review.css";
@@ -12,7 +13,11 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body>{children}<SiteFooter /></body>
+      <body>{children}<SiteFooter />
+        {process.env.SITESAGE_WIDGET_URL && (
+          <Script src={process.env.SITESAGE_WIDGET_URL} strategy="afterInteractive" />
+        )}
+      </body>
     </html>
   );
 }
